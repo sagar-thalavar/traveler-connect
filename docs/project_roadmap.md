@@ -41,3 +41,17 @@ This roadmap defines the tasks, feature developments, security hardening, market
 - [ ] **LinkedIn Pitch Script**: Design a text deck highlighting the ₹99 simple SaaS business model (solving a real problem with clean design, low overhead, and no VC capital).
 - [ ] **Video Pitch & Demo**: Prepare a 2-minute screen recording demonstrating the core flow: (1) Free match list, (2) ₹99 Razorpay lock screen, (3) Access details, (4) P2P verification.
 - [ ] **Product Hunt Launch Assets**: Design screenshots, copy blurbs, and schedule a launch date.
+
+## 7. Production Operations & CI/CD Pipelines
+- [ ] **ESLint & TypeScript PR Validation**: Build a GitHub Actions workflow to run code audits, TS compiler validations (`next info`), and linting before merging any branches.
+- [ ] **Vercel Preview Deployments**: Enable automatic preview site deployments on Git pull requests to verify features on remote server staging environments.
+- [ ] **Supabase DB Automated Backups**: Configure automatic daily/weekly snapshot backups of PostgreSQL to avoid data loss.
+
+## 8. Observability, Telemetry & Logging
+- [ ] **Sentry Integration**: Configure real-time telemetry pipelines to catch client exceptions and runtime errors on backend serverless execution threads.
+- [ ] **Structured Pino Server Logging**: Replace standard `console.log` statements inside Next.js routes with structured, JSON-formatted `pino` records to make error audits in Vercel logs highly parseable.
+
+## 9. Performance & Security Enhancements
+- [ ] **Upstash Redis API Rate Limiting**: Wire a rate limiter to critical endpoints (like posting and payment webhooks) to prevent spamming and bots.
+- [ ] **Database Connection Pooling**: Configure PgBouncer / Supabase connection pooling to avoid database connection exhaustion during concurrent match surges.
+- [ ] **Idempotent Webhook Processing**: Maintain a `processed_transactions` table to ensure payment gateways never double-trigger subscription allocations on duplicate network retries.
